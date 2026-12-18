@@ -4547,6 +4547,7 @@
            analytics.interface
            api
            api-scope
+           api.eid-translation
            data-apps
            global-system
            lib.schema
