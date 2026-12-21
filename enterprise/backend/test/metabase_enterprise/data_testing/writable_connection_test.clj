@@ -356,7 +356,7 @@
                                              :inputs inputs :expectations expectations}))))))))))
 
 (deftest ^:synchronized only-a-database-with-a-workspace-schema-is-exempt-test
-  (testing "on a workspace instance, a database without a workspace schema is refused like any other"
+  (testing "a database without a workspace schema is refused like any other"
     (mt/test-driver :postgres
       (mt/with-premium-features (conj features :writable-connection)
         (mt/with-temporary-raw-setting-values [transforms-enabled "true"]
