@@ -72,6 +72,11 @@ export const useLocationSync = <
     if (latestValue !== previousValue) {
       onChange(latestValue);
 
+      // The hash already has this value, so there is nothing to write (metabase#61741)
+      if ((hashValue ?? defaultValue) === latestValue) {
+        return;
+      }
+
       const updatedOptions = isEmptyOrDefault(latestValue, key)
         ? omit(hashOptions, key)
         : {
@@ -92,7 +97,9 @@ export const useLocationSync = <
       }
     }
   }, [
+    defaultValue,
     hashOptions,
+    hashValue,
     key,
     latestValue,
     location,
