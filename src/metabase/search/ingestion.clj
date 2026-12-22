@@ -514,13 +514,15 @@
   Will be async if the worker exists, otherwise it will be done synchronously on the calling thread.
   Can also be forced to run synchronously for testing.
   Async updates are queued when the outermost transaction commits, and dropped if it rolls back. Writes in a
-  worktree update nothing: no index holds worktree rows."
+  worktree update nothing: no index holds worktree rows. Synchronous updates read in the default worktree, as the
+  worker does, also on a sync thread, which sees Tables that no index holds."
   ([updates]
    (ingest-maybe-async! updates (or *force-sync* (not (index-worker-exists?)))))
   ([updates sync?]
    (when-not (or *disable-updates* (mdb/non-default-worktree?))
      (if sync?
-       (bulk-ingest! updates)
+       (mdb/with-default-worktree-scope
+         (bulk-ingest! updates))
        (do
          ;; The worker reads rows back on its own connection, so it cannot see them before the commit.
          (mdb/do-after-commit
