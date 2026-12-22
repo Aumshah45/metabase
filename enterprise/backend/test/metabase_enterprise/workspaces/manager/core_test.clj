@@ -1,13 +1,13 @@
-(ns metabase-enterprise.workspaces.core-test
+(ns metabase-enterprise.workspaces.manager.core-test
   "Tests for the workspace programmatic API and lifecycle rules."
   (:require
    [clojure.string :as str]
    [clojure.test :refer [deftest is testing use-fixtures]]
    [java-time.api :as t]
-   [metabase-enterprise.workspaces.core :as ws]
    [metabase-enterprise.workspaces.db :as ws.db]
+   [metabase-enterprise.workspaces.manager.core :as ws]
+   [metabase-enterprise.workspaces.manager.provisioning :as provisioning]
    [metabase-enterprise.workspaces.models.workspace-database :as workspace-database]
-   [metabase-enterprise.workspaces.provisioning :as provisioning]
    [metabase.app-db.core :as mdb]
    [metabase.test :as mt]
    [metabase.test.fixtures :as fixtures]

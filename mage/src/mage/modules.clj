@@ -158,7 +158,6 @@
      queue-listener
      remote-sync
      request
-     sample-data
      search
      segments
      server
